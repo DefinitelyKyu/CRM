@@ -56,3 +56,12 @@ def update_account(account_id: str, data, user_id: str):
         raise HTTPException(status_code=404, detail="Account not found")
 
     return res.data[0]
+
+def delete_account(account_id: str, user_id: str):
+    res = supabase.table("accounts") \
+        .delete() \
+        .eq("id", account_id) \
+        .eq("user_id", user_id) \
+        .execute()
+
+    return {"message": "Account deleted"}
